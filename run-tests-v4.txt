@@ -1,0 +1,125 @@
+=== T1 normal diff ===
+== 对账结果 ==
+左表 4 个单号，右表 6 个单号
+重复单号：左 1 个，右 0 个
+只在左表：0 个
+只在右表：2 个
+金额不一致：1 个（容差 0.01 元）
+因重复单号跳过金额比对：1 个
+
+[左表重复单号]
+  A003 -> 第4行 45.00, 第5行 45.00
+
+[只在右表]
+  A004
+  A006
+
+[金额不一致]
+  A002  左 89.90  右 90.00  差 -0.10
+EXIT=1
+
+=== T2 one cent default ===
+== 对账结果 ==
+左表 2 个单号，右表 2 个单号
+重复单号：左 0 个，右 0 个
+只在左表：0 个
+只在右表：0 个
+金额不一致：0 个（容差 0.01 元）
+
+按当前容差，两份表没有需要报的差异。
+EXIT=0
+
+=== T3 one cent strict ===
+== 对账结果 ==
+左表 2 个单号，右表 2 个单号
+重复单号：左 0 个，右 0 个
+只在左表：0 个
+只在右表：0 个
+金额不一致：1 个（容差 0.001 元）
+
+[金额不一致]
+  D001  左 10.00  右 10.01  差 -0.01
+EXIT=1
+
+=== T4 bad values ===
+输入有误，未做比对：
+  examples\bad.csv 第 3 行：金额为空
+  examples\bad.csv 第 4 行：金额格式不合法（只支持普通数字或正确的千分位）
+  examples\bad.csv 第 5 行：单号为空
+  examples\bad.csv 第 6 行：金额不是有限数（NaN/Infinity）
+  examples\bad.csv 第 7 行：金额不是有限数（NaN/Infinity）
+共 5 处，请先修好再跑。
+EXIT=2
+
+=== T5 identical ===
+== 对账结果 ==
+左表 4 个单号，右表 4 个单号
+重复单号：左 1 个，右 1 个
+只在左表：0 个
+只在右表：0 个
+金额不一致：0 个（容差 0.01 元）
+因重复单号跳过金额比对：1 个
+
+[左表重复单号]
+  A003 -> 第4行 45.00, 第5行 45.00
+
+[右表重复单号]
+  A003 -> 第4行 45.00, 第5行 45.00
+EXIT=1
+
+=== T6 unquoted thousands ===
+输入有误，未做比对：
+  examples\unquoted_thousands.csv 第 2 行：列数与表头不一致（表头 2 列，本行 3 列）
+共 1 处，请先修好再跑。
+EXIT=2
+
+=== T7 amount with inner space ===
+输入有误，未做比对：
+  examples\bad_space.csv 第 2 行：金额格式不合法（只支持普通数字或正确的千分位）
+共 1 处，请先修好再跑。
+EXIT=2
+
+=== T8 misplaced thousands comma ===
+输入有误，未做比对：
+  examples\bad_comma.csv 第 2 行：金额格式不合法（只支持普通数字或正确的千分位）
+共 1 处，请先修好再跑。
+EXIT=2
+
+=== T9 missing required column ===
+examples\missing_col.csv：缺少必需列：order_id、amount
+请检查表头后再跑。
+EXIT=2
+
+=== T10 valid thousands ===
+== 对账结果 ==
+左表 1 个单号，右表 1 个单号
+重复单号：左 0 个，右 0 个
+只在左表：0 个
+只在右表：0 个
+金额不一致：0 个（容差 0.01 元）
+
+按当前容差，两份表没有需要报的差异。
+EXIT=0
+
+=== T11 duplicate amount column ===
+examples\dup_amount_col.csv：必需列重复：amount 出现 2 次（表头列名必须唯一，避免读到错误的那一列）
+请检查表头后再跑。
+EXIT=2
+
+=== T12 duplicate order_id column ===
+examples\dup_id_col.csv：必需列重复：order_id 出现 2 次（表头列名必须唯一，避免读到错误的那一列）
+请检查表头后再跑。
+EXIT=2
+
+=== T13 id-col and amount-col same ===
+examples\left_104.csv：单号列与金额列不能是同一列：order_id
+examples\right.csv：单号列与金额列不能是同一列：order_id
+请检查表头后再跑。
+EXIT=2
+
+=== T14 comma-only record + blank line ===
+输入有误，未做比对：
+  examples\comma_only.csv 第 4 行：单号为空
+共 1 处，请先修好再跑。
+EXIT=2
+
